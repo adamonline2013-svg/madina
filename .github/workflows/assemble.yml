@@ -1,8 +1,5 @@
 name: assemble-apk
 on:
-  push:
-    paths:
-      - 'parts/**'
   workflow_dispatch:
 
 permissions:
