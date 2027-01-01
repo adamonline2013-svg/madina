@@ -1,0 +1,28 @@
+name: assemble-apk
+on:
+  push:
+    paths:
+      - 'parts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts into app.apk
+        run: |
+          cat parts/part_01 parts/part_02 parts/part_03 parts/part_04 > app.apk
+          ls -l app.apk
+          sha256sum app.apk
+      - name: Commit and push
+        run: |
+          git config user.name "assemble-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -r --quiet parts
+          git add app.apk
+          git commit -m "Assemble app.apk from parts"
+          git push
